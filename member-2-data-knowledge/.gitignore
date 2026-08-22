@@ -1,0 +1,31 @@
+# Environment variables
+.env
+.env.local
+
+# Python cache and bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Local databases and data files
+*.db
+*.sqlite
+*.sqlite3
+knowledge_service.db
+data/benchmark_results/
+data/ground_truth/
+data/products/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

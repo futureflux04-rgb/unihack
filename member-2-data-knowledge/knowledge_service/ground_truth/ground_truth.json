@@ -1,0 +1,48 @@
+{
+  "P001": {
+    "product_id": "P001",
+    "fields": {
+      "product_name": "Spectre x360",
+      "brand": "HP",
+      "price": "89999",
+      "connector": "USB-C",
+      "voltage": "20V"
+    }
+  },
+  "P002": {
+    "product_id": "P002",
+    "fields": {
+      "product_name": "SmartCharger 65W",
+      "brand": "Anker",
+      "connector": "USB-C",
+      "voltage": "20V"
+    }
+  },
+  "P003": {
+    "product_id": "P003",
+    "fields": {
+      "product_name": "Galaxy S24",
+      "brand": "Samsung",
+      "price": "74999",
+      "connector": "USB-C"
+    }
+  },
+  "P004": {
+    "product_id": "P004",
+    "fields": {
+      "product_name": "LaserJet Pro M404",
+      "brand": "HP",
+      "printer_model": "HP LaserJet Pro",
+      "supported_cartridges": "150A"
+    }
+  },
+  "P005": {
+    "product_id": "P005",
+    "fields": {
+      "product_name": "LaserJet Black Ink 150A",
+      "brand": "HP",
+      "cartridge_code": "150A",
+      "compatible_printers": "HP LaserJet Pro"
+    }
+  }
+}

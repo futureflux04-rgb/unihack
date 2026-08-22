@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CatalogIQ — AI-powered product catalog review with human-in-the-loop validation and intelligent chatbot assistant">
+  <title>CatalogIQ — AI Catalog Review & Chatbot</title>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/innovations.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ═══ Sidebar ═══ -->
+    <nav class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <path d="M8 12h8M12 8v8"/>
+          </svg>
+        </div>
+        <span class="brand-name">CatalogIQ</span>
+      </div>
+
+      <div class="sidebar-nav">
+        <button class="nav-item active" data-view="review" id="nav-review">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          <span>Review Queue</span>
+          <span class="nav-badge" id="pending-count">14</span>
+        </button>
+        <button class="nav-item" data-view="chatbot" id="nav-chatbot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          <span>AI Assistant</span>
+        </button>
+        <button class="nav-item" data-view="activity" id="nav-activity">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Activity Log</span>
+        </button>
+        <button class="nav-item" onclick="demoTour.openModal()" id="nav-demo-tour" style="color:var(--clr-primary);background:var(--clr-primary-dim);border:1px solid var(--clr-primary-glow);margin-top:var(--sp-2)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          <span>1-Min Demo Tour</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-info" style="justify-content:space-between;width:100%">
+          <div style="display:flex;align-items:center;gap:var(--sp-3)">
+            <div class="user-avatar">M4</div>
+            <div class="user-details">
+              <span class="user-name">Member 4</span>
+              <span class="user-role">Reviewer Lead</span>
+            </div>
+          </div>
+          <button class="sound-toggle-btn" id="btn-sound-toggle" onclick="soundFX.toggle()" title="Sound Effects: ON">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ═══ Review View ═══ -->
+    <div class="main-content">
+      <div id="view-review" class="view">
+        <div class="review-layout">
+
+          <!-- Queue Panel -->
+          <aside class="queue-panel" aria-label="Review queue">
+            <div class="panel-header">
+              <h2>Review Queue</h2>
+              <div class="queue-meta">
+                <span class="queue-stat" id="queue-total">0 products</span>
+              </div>
+            </div>
+
+            <!-- Queue Search & Triage Filter -->
+            <div class="queue-filter-container">
+              <div class="queue-search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="queue-search-input" class="queue-search-input" placeholder="Search catalog...">
+              </div>
+              <div class="filter-chips-row">
+                <button class="filter-chip active" data-filter="all">All</button>
+                <button class="filter-chip" data-filter="critical">🔥 &lt;50%</button>
+                <button class="filter-chip" data-filter="conflicts">⚠️ Conflicts</button>
+                <button class="filter-chip" data-filter="done">✓ Done</button>
+              </div>
+            </div>
+
+            <div class="queue-list" id="queue-list">
+              <!-- Rendered by review-board.js -->
+            </div>
+          </aside>
+
+          <!-- Review Panel (center) -->
+          <main class="review-panel" aria-label="Field review">
+            <div class="review-panel-header">
+              <div class="review-breadcrumb" id="review-breadcrumb">
+                <span style="color:var(--clr-text-3)">Select a product from the queue</span>
+              </div>
+              <div class="review-actions" id="review-actions" style="display:none">
+                <button class="btn btn-ghost btn-sm" onclick="demoTour.openModal()" title="1-Minute Presentation Guide & Tour">
+                  🎙️ Demo Tour
+                </button>
+                <button class="btn btn-ghost btn-sm" onclick="handleBatchAccept()" title="Accept all fields ≥ 75% confidence">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M20 6L9 17l-5-5"/></svg>
+                  Batch Accept ≥75%
+                </button>
+                <button class="btn btn-primary btn-sm" onclick="handleSubmitReview()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  Submit Review
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Stats Bar -->
+            <div class="stats-bar" id="stats-bar" style="display:none">
+              <div class="stat-item">
+                <span class="stat-num" id="stat-total">0</span>
+                <span class="stat-label">Total Fields</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num" id="stat-accepted">0</span>
+                <span class="stat-label">Accepted</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num" id="stat-edited">0</span>
+                <span class="stat-label">Corrected</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num" id="stat-rejected">0</span>
+                <span class="stat-label">Rejected</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num" id="stat-pending">0</span>
+                <span class="stat-label">Pending</span>
+              </div>
+              <div class="stat-ring-wrap">
+                <svg class="accuracy-ring-svg" width="42" height="42" viewBox="0 0 42 42">
+                  <circle class="accuracy-track" cx="21" cy="21" r="16"/>
+                  <circle class="accuracy-fill" cx="21" cy="21" r="16" stroke-dasharray="100.53" stroke-dashoffset="100.53"/>
+                </svg>
+                <div class="accuracy-center" id="accuracy-label">—</div>
+                <span class="stat-label" style="margin-top:2px">Accuracy</span>
+              </div>
+            </div>
+
+            <div class="field-cards-container" id="field-cards">
+              <div class="empty-state">
+                <div class="empty-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                </div>
+                <h3>No product selected</h3>
+                <p>Select a product from the queue to start reviewing flagged fields.</p>
+              </div>
+            </div>
+
+            <div class="shortcut-bar" id="shortcut-bar" style="display:none">
+              <span><kbd>Tab</kbd> Next field</span>
+              <span><kbd>A</kbd> Accept</span>
+              <span><kbd>E</kbd> Edit</span>
+              <span><kbd>R</kbd> Reject</span>
+            </div>
+          </main>
+
+          <!-- Evidence Panel -->
+          <aside class="evidence-panel" aria-label="Source evidence">
+            <div class="panel-header">
+              <h2>Source Evidence</h2>
+              <button class="icon-btn" title="Collapse panel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+            </div>
+            <div class="evidence-content" id="evidence-content">
+              <div class="evidence-empty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="36" height="36"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                <p>Click any field card to view extraction sources and AI reasoning</p>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+
+      <!-- ═══ Chatbot View ═══ -->
+      <div id="view-chatbot" class="view hidden">
+        <div class="chat-layout">
+
+          <!-- Chat Sidebar -->
+          <aside class="chat-sidebar">
+            <div>
+              <h4 style="margin-bottom:var(--sp-3)">Mode</h4>
+              <div class="mode-selector">
+                <button class="mode-btn active" id="mode-qa">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  Catalog Q&A
+                </button>
+                <button class="mode-btn" id="mode-reviewer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+                  Reviewer Assistant
+                </button>
+              </div>
+            </div>
+
+            <div class="suggested-section">
+              <h4>Suggested Questions</h4>
+              <div class="suggested-list" id="suggested-list">
+                <!-- Rendered by chatbot.js -->
+              </div>
+            </div>
+
+            <div class="chat-context" id="chat-context" style="display:none">
+              <h4>Review Context</h4>
+              <div class="context-card" id="context-card">
+                <!-- Updated by chatbot.js -->
+              </div>
+            </div>
+          </aside>
+
+          <!-- Chat Main -->
+          <div class="chat-main">
+            <div class="chat-header">
+              <div class="chat-header-info">
+                <div class="ai-avatar">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                    <rect x="3" y="11" width="18" height="11" rx="2"/>
+                    <path d="M7 11V7a5 5 0 0110 0v4"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 id="chat-title">Catalog Q&A</h3>
+                  <div class="chat-subtitle" id="chat-subtitle">Ask me anything about your product catalog</div>
+                </div>
+                <span id="groq-quota-badge" style="font-size:11px;padding:3px 9px;border-radius:12px;background:rgba(59,130,246,0.15);color:#60a5fa;border:1px solid rgba(59,130,246,0.3);font-weight:600;margin-left:8px">Quota: 0/2 used</span>
+              </div>
+              <div style="display:flex;gap:var(--sp-2)">
+                <button class="icon-btn" id="btn-api-key" onclick="openApiKeyModal()" title="Groq API Key Settings">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                    <circle cx="7.5" cy="15.5" r="4.5"/>
+                    <path d="M21 3l-6 6m0 0l2 2m-2-2l-2-2m4 4l-2 2"/>
+                  </svg>
+                </button>
+                <button class="icon-btn" id="btn-clear-chat" title="Clear chat history">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+              <!-- Rendered by chatbot.js -->
+            </div>
+
+            <div class="chat-input-area">
+              <div class="chat-input-wrapper">
+                <textarea id="chat-input"
+                          placeholder="Ask about any product, field, or spec..."
+                          rows="1"
+                          aria-label="Chat message input"></textarea>
+                <button class="send-btn" id="send-btn" title="Send message (Enter)" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16">
+                    <line x1="22" y1="2" x2="11" y2="13"/>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="input-meta">
+                <span class="mode-pill" id="mode-indicator">Catalog Q&A</span>
+                <span>Press Enter to send · Shift+Enter for new line</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ═══ Activity Log View ═══ -->
+      <div id="view-activity" class="view hidden">
+        <div class="activity-layout">
+          <div class="activity-header">
+            <h1>Activity Log</h1>
+            <p>Human corrections, publish events, and active learning feedback trail</p>
+          </div>
+          <div class="activity-list" id="activity-list">
+            <!-- Rendered by review-board.js -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ Edit Modal ═══ -->
+  <div class="modal-overlay hidden" id="edit-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-field-name">Edit Field</h3>
+        <button class="icon-btn" onclick="closeEditModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-field">
+          <label>Original AI-Extracted Value</label>
+          <div class="original-value" id="modal-original">—</div>
+        </div>
+        <div class="modal-field">
+          <label>Corrected Value <span class="required">*</span></label>
+          <input type="text" id="modal-input" placeholder="Enter the correct value…" autocomplete="off">
+        </div>
+        <div class="modal-field">
+          <label>Reason for correction (optional)</label>
+          <textarea id="modal-reason" rows="2" placeholder="Why is the AI value incorrect?"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeEditModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveEditModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M20 6L9 17l-5-5"/></svg>
+          Save Correction
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ API Key Settings Modal ═══ -->
+  <div class="modal-overlay hidden" id="api-key-modal">
+    <div class="modal" style="max-width: 480px;">
+      <div class="modal-header">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:20px">🔑</span>
+          <div>
+            <h3>Groq API Key Settings</h3>
+            <div style="font-size:var(--text-xs);color:var(--clr-text-3)">Configure your Llama 3.3 70B inference key</div>
+          </div>
+        </div>
+        <button class="icon-btn" onclick="closeApiKeyModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-field">
+          <label>Active Groq API Key <span class="required">*</span></label>
+          <input type="password" id="groq-key-input" placeholder="gsk_..." style="font-family:var(--font-mono);font-size:12px">
+        </div>
+        <div style="font-size:var(--text-xs);color:var(--clr-text-2);line-height:1.6;margin-top:4px">
+          Your key is saved in your browser's <code>localStorage</code> and used directly for real-time token streaming with <strong>Llama 3.3 70B</strong>.
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between">
+        <button class="btn btn-ghost" onclick="resetApiKey()">Reset Default</button>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost" onclick="closeApiKeyModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="saveApiKey()">Save API Key</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Toast Container ═══ -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ═══ Scripts ═══ -->
+  <script src="js/sfx.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/innovations.js"></script>
+  <script src="js/review-board.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/demo-tour.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

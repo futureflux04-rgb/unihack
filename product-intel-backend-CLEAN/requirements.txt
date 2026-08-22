@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+pydantic
+python-dotenv
+google-genai
+PyPDF2
+pdf2image
+Pillow

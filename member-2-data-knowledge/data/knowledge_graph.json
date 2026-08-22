@@ -1,0 +1,269 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "name": "Spectre x360",
+      "brand": "HP",
+      "category": "Laptop",
+      "sku": "SPECTRE-13",
+      "node_type": "Product",
+      "id": "P001"
+    },
+    {
+      "name": "Laptop",
+      "node_type": "Category",
+      "id": "category_laptop"
+    },
+    {
+      "name": "HP",
+      "node_type": "Brand",
+      "id": "brand_hp"
+    },
+    {
+      "name": "SmartCharger 65W",
+      "brand": "Anker",
+      "category": "Charger",
+      "sku": "ANKER-C65",
+      "node_type": "Product",
+      "id": "P002"
+    },
+    {
+      "name": "Charger",
+      "node_type": "Category",
+      "id": "category_charger"
+    },
+    {
+      "name": "Anker",
+      "node_type": "Brand",
+      "id": "brand_anker"
+    },
+    {
+      "name": "Galaxy S24",
+      "brand": "Samsung",
+      "category": "Mobile",
+      "sku": "GAL-S24",
+      "node_type": "Product",
+      "id": "P003"
+    },
+    {
+      "name": "Mobile",
+      "node_type": "Category",
+      "id": "category_mobile"
+    },
+    {
+      "name": "Samsung",
+      "node_type": "Brand",
+      "id": "brand_samsung"
+    },
+    {
+      "name": "LaserJet Pro M404",
+      "brand": "HP",
+      "category": "Printer",
+      "sku": "HP-LJ-404",
+      "node_type": "Product",
+      "id": "P004"
+    },
+    {
+      "name": "Printer",
+      "node_type": "Category",
+      "id": "category_printer"
+    },
+    {
+      "name": "LaserJet Black Ink 150A",
+      "brand": "HP",
+      "category": "Ink Cartridge",
+      "sku": "HP-INK-150A",
+      "node_type": "Product",
+      "id": "P005"
+    },
+    {
+      "name": "Ink Cartridge",
+      "node_type": "Category",
+      "id": "category_ink_cartridge"
+    },
+    {
+      "key": "connector",
+      "value": "USB-C",
+      "node_type": "Specification",
+      "id": "spec_connector_usb-c"
+    },
+    {
+      "key": "voltage",
+      "value": "20V",
+      "node_type": "Specification",
+      "id": "spec_voltage_20v"
+    },
+    {
+      "key": "printer_model",
+      "value": "HP LaserJet Pro",
+      "node_type": "Specification",
+      "id": "spec_printer_model_hp_laserjet_pro"
+    },
+    {
+      "key": "supported_cartridges",
+      "value": "150A",
+      "node_type": "Specification",
+      "id": "spec_supported_cartridges_150a"
+    },
+    {
+      "key": "cartridge_code",
+      "value": "150A",
+      "node_type": "Specification",
+      "id": "spec_cartridge_code_150a"
+    },
+    {
+      "key": "compatible_printers",
+      "value": "HP LaserJet Pro",
+      "node_type": "Specification",
+      "id": "spec_compatible_printers_hp_laserjet_pro"
+    },
+    {
+      "id": "string",
+      "name": "string",
+      "brand": "string",
+      "category": "string",
+      "sku": "string",
+      "node_type": "Product"
+    },
+    {
+      "id": "category_string",
+      "name": "string",
+      "node_type": "Category"
+    },
+    {
+      "id": "brand_string",
+      "name": "string",
+      "node_type": "Brand"
+    },
+    {
+      "id": "spec_string_string",
+      "key": "string",
+      "value": "string",
+      "node_type": "Specification"
+    }
+  ],
+  "edges": [
+    {
+      "relation": "BELONGS_TO",
+      "source": "P001",
+      "target": "category_laptop"
+    },
+    {
+      "relation": "MANUFACTURED_BY",
+      "source": "P001",
+      "target": "brand_hp"
+    },
+    {
+      "relation": "HAS_SPECIFICATION",
+      "source": "P001",
+      "target": "spec_connector_usb-c"
+    },
+    {
+      "relation": "HAS_SPECIFICATION",
+      "source": "P001",
+      "target": "spec_voltage_20v"
+    },
+    {
+      "relation": "RELATED_TO",
+      "source": "P001",
+      "target": "P002"
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "P002",
+      "target": "category_charger"
+    },
+    {
+      "relation": "MANUFACTURED_BY",
+      "source": "P002",
+      "target": "brand_anker"
+    },
+    {
+      "relation": "HAS_SPECIFICATION",
+      "source": "P002",
+      "target": "spec_connector_usb-c"
+    },
+    {
+      "relation": "HAS_SPECIFICATION",
+      "source": "P002",
+      "target": "spec_voltage_20v"
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "P003",
+      "target": "category_mobile"
+    },
+    {
+      "relation": "MANUFACTURED_BY",
+      "source": "P003",
+      "target": "brand_samsung"
+    },
+    {
+      "relation": "HAS_SPECIFICATION",
+      "source": "P003",
+      "target": "spec_connector_usb-c"
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "P004",
+      "target": "category_printer"
+    },
+    {
+      "relation": "MANUFACTURED_BY",
+      "source": "P004",
+      "target": "brand_hp"
+    },
+    {
+      "relation": "HAS_SPECIFICATION",
+      "source": "P004",
+      "target": "spec_printer_model_hp_laserjet_pro"
+    },
+    {
+      "relation": "HAS_SPECIFICATION",
+      "source": "P004",
+      "target": "spec_supported_cartridges_150a"
+    },
+    {
+      "relation": "RELATED_TO",
+      "source": "P004",
+      "target": "P005"
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "P005",
+      "target": "category_ink_cartridge"
+    },
+    {
+      "relation": "MANUFACTURED_BY",
+      "source": "P005",
+      "target": "brand_hp"
+    },
+    {
+      "relation": "HAS_SPECIFICATION",
+      "source": "P005",
+      "target": "spec_cartridge_code_150a"
+    },
+    {
+      "relation": "HAS_SPECIFICATION",
+      "source": "P005",
+      "target": "spec_compatible_printers_hp_laserjet_pro"
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "string",
+      "target": "category_string"
+    },
+    {
+      "relation": "MANUFACTURED_BY",
+      "source": "string",
+      "target": "brand_string"
+    },
+    {
+      "relation": "HAS_SPECIFICATION",
+      "source": "string",
+      "target": "spec_string_string"
+    }
+  ]
+}
